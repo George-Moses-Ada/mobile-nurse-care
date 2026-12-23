@@ -627,7 +627,7 @@ export default function Home() {
                       {getFilteredNurses().length === 0 ? (
                         <p style={{ textAlign: "center", color: "var(--text-muted)", padding: "20px" }}>No nurses match your filters</p>
                       ) : (
-                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>
+                        <div className="nurse-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "16px" }}>
                           {getFilteredNurses().map(nurse => (
                             <div 
                               key={nurse.id}
@@ -640,7 +640,8 @@ export default function Home() {
                                 boxShadow: selectedNurse?.id === nurse.id ? "0 8px 24px rgba(10, 119, 104, 0.15)" : "0 2px 8px rgba(0,0,0,0.08)",
                                 transition: "all 0.3s ease",
                                 overflow: "hidden",
-                                position: "relative"
+                                position: "relative",
+                                minWidth: "100%"
                               }}
                               onMouseEnter={() => setHoveredNurse(nurse.id)}
                               onMouseLeave={() => setHoveredNurse(null)}
