@@ -638,13 +638,10 @@ export default function Home() {
                                 background: "#ffffff",
                                 border: selectedNurse?.id === nurse.id ? "2px solid var(--green)" : "1px solid var(--line)",
                                 boxShadow: selectedNurse?.id === nurse.id ? "0 8px 24px rgba(10, 119, 104, 0.15)" : "0 2px 8px rgba(0,0,0,0.08)",
-                                transition: "all 0.3s ease",
                                 overflow: "hidden",
                                 position: "relative",
                                 minWidth: "100%"
                               }}
-                              onMouseEnter={() => setHoveredNurse(nurse.id)}
-                              onMouseLeave={() => setHoveredNurse(null)}
                             >
                               {/* Activity Status Indicator */}
                               <div style={{
@@ -769,12 +766,7 @@ export default function Home() {
                                       cursor: "pointer",
                                       transition: "all 0.2s ease"
                                     }}
-                                    onMouseEnter={(e) => {
-                                      e.currentTarget.style.background = "var(--mint)";
-                                    }}
-                                    onMouseLeave={(e) => {
-                                      e.currentTarget.style.background = "transparent";
-                                    }}
+
                                   >
                                     View Profile
                                   </button>
@@ -795,16 +787,7 @@ export default function Home() {
                                       cursor: "pointer",
                                       transition: "all 0.2s ease"
                                     }}
-                                    onMouseEnter={(e) => {
-                                      if (selectedNurse?.id !== nurse.id) {
-                                        e.currentTarget.style.background = "var(--mint)";
-                                      }
-                                    }}
-                                    onMouseLeave={(e) => {
-                                      if (selectedNurse?.id !== nurse.id) {
-                                        e.currentTarget.style.background = "transparent";
-                                      }
-                                    }}
+
                                   >
                                     {selectedNurse?.id === nurse.id ? "Selected" : "Select"}
                                   </button>
