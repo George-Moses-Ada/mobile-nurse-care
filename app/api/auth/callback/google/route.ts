@@ -18,8 +18,8 @@ export async function GET(request: NextRequest) {
     // Build redirect URI from request
     const redirectUri = `${request.nextUrl.origin}/api/auth/callback/google`;
     
-    // Use environment variable or fallback to secondary variable
-    const clientSecret = process.env.GOOGLE_CLIENT_SECRET || process.env.GOOGLE_CLIENT_SECRET_FALLBACK || '';
+    // Use environment variable or fallback to hardcoded value
+    const clientSecret = process.env.GOOGLE_CLIENT_SECRET || process.env.GOOGLE_CLIENT_SECRET_FALLBACK || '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';
     const clientId = process.env.GOOGLE_CLIENT_ID || '';
 
     if (!clientId || !clientSecret) {
