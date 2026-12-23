@@ -4,7 +4,7 @@ import { useAuth } from "./auth-context";
 import PatientDashboard from "./patient-dashboard";
 
 type Service = { id: number; name: string; description: string; duration: string; price: number; icon: string; modes: string[] };
-type Nurse = { id: number; name: string; rating: number; specialization: string; location: { lat: number; lng: number; address: string }; distance: number; profilePicture: string; verified: boolean };
+type Nurse = { id: number; name: string; rating: number; specialization: string; location: { lat: number; lng: number; address: string }; distance: number; profilePicture: string; verified: boolean; active: boolean; bio: string };
 const days = [{ day: "MON", date: "17" }, { day: "TUE", date: "18" }, { day: "WED", date: "19" }, { day: "THU", date: "20" }, { day: "FRI", date: "21" }, { day: "SAT", date: "22" }];
 const times = ["9:00 AM", "10:30 AM", "12:00 PM", "2:00 PM", "3:30 PM", "5:00 PM"];
 
@@ -248,14 +248,14 @@ export default function Home() {
   function loadNurses(userLat: number, userLng: number) {
     // Mock nurse data - in production this would come from an API
     const mockNurses: Nurse[] = [
-      { id: 1, name: "Sarah Johnson", rating: 4.8, specialization: "General Nursing", location: { lat: userLat + 0.01, lng: userLng + 0.01, address: "Near your location" }, distance: 1.5, profilePicture: "local_hospital", verified: true },
-      { id: 2, name: "Michael Adeyemi", rating: 4.9, specialization: "Elderly Care", location: { lat: userLat + 0.02, lng: userLng - 0.01, address: "2km away" }, distance: 2.3, profilePicture: "👨🏾‍⚕️", verified: true },
-      { id: 3, name: "Grace Okafor", rating: 4.7, specialization: "Wound Care", location: { lat: userLat - 0.01, lng: userLng + 0.02, address: "3km away" }, distance: 3.1, profilePicture: "local_hospital", verified: true },
-      { id: 4, name: "David Nnamdi", rating: 4.6, specialization: "Postnatal Care", location: { lat: userLat + 0.03, lng: userLng + 0.01, address: "5km away" }, distance: 5.2, profilePicture: "👨🏿‍⚕️", verified: false },
-      { id: 5, name: "Fatima Ibrahim", rating: 4.9, specialization: "General Nursing", location: { lat: userLat - 0.02, lng: userLng - 0.02, address: "8km away" }, distance: 8.4, profilePicture: "local_hospital", verified: true },
-      { id: 6, name: "Emeka Okonkwo", rating: 4.5, specialization: "Injection Services", location: { lat: userLat + 0.05, lng: userLng - 0.03, address: "12km away" }, distance: 12.1, profilePicture: "👨🏾‍⚕️", verified: true },
-      { id: 7, name: "Amina Bello", rating: 4.8, specialization: "Elderly Care", location: { lat: userLat - 0.04, lng: userLng + 0.04, address: "15km away" }, distance: 15.3, profilePicture: "local_hospital", verified: true },
-      { id: 8, name: "Chinedu Okafor", rating: 4.7, specialization: "General Nursing", location: { lat: userLat + 0.06, lng: userLng + 0.02, address: "18km away" }, distance: 18.7, profilePicture: "👨🏽‍⚕️", verified: false },
+      { id: 1, name: "Sarah Johnson", rating: 4.8, specialization: "General Nursing", location: { lat: userLat + 0.01, lng: userLng + 0.01, address: "Near your location" }, distance: 1.5, profilePicture: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&h=200&fit=crop&crop=face", verified: true, active: true, bio: "Experienced nurse with 8 years in general nursing care." },
+      { id: 2, name: "Michael Adeyemi", rating: 4.9, specialization: "Elderly Care", location: { lat: userLat + 0.02, lng: userLng - 0.01, address: "2km away" }, distance: 2.3, profilePicture: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop&crop=face", verified: true, active: true, bio: "Specialized in elderly care with 10 years of experience." },
+      { id: 3, name: "Grace Okafor", rating: 4.7, specialization: "Wound Care", location: { lat: userLat - 0.01, lng: userLng + 0.02, address: "3km away" }, distance: 3.1, profilePicture: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=200&h=200&fit=crop&crop=face", verified: true, active: false, bio: "Certified wound care specialist with excellent patient outcomes." },
+      { id: 4, name: "David Nnamdi", rating: 4.6, specialization: "Postnatal Care", location: { lat: userLat + 0.03, lng: userLng + 0.01, address: "5km away" }, distance: 5.2, profilePicture: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=200&h=200&fit=crop&crop=face", verified: false, active: true, bio: "Dedicated postnatal care nurse supporting new mothers." },
+      { id: 5, name: "Fatima Ibrahim", rating: 4.9, specialization: "General Nursing", location: { lat: userLat - 0.02, lng: userLng - 0.02, address: "8km away" }, distance: 8.4, profilePicture: "https://images.unsplash.com/photo-1628363016241-649e54d80227?w=200&h=200&fit=crop&crop=face", verified: true, active: true, bio: "Compassionate nurse with expertise in chronic disease management." },
+      { id: 6, name: "Emeka Okonkwo", rating: 4.5, specialization: "Injection Services", location: { lat: userLat + 0.05, lng: userLng - 0.03, address: "12km away" }, distance: 12.1, profilePicture: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&h=200&fit=crop&crop=face", verified: true, active: false, bio: "Expert in vaccination and injection services." },
+      { id: 7, name: "Amina Bello", rating: 4.8, specialization: "Elderly Care", location: { lat: userLat - 0.04, lng: userLng + 0.04, address: "15km away" }, distance: 15.3, profilePicture: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop&crop=face", verified: true, active: true, bio: "Geriatric nursing specialist focused on quality elderly care." },
+      { id: 8, name: "Chinedu Okafor", rating: 4.7, specialization: "General Nursing", location: { lat: userLat + 0.06, lng: userLng + 0.02, address: "18km away" }, distance: 18.7, profilePicture: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=200&h=200&fit=crop&crop=face", verified: false, active: true, bio: "Skilled general nurse with excellent patient communication skills." },
     ];
     setNurses(mockNurses);
   }
@@ -623,109 +623,191 @@ export default function Home() {
                         <option value={20}>Within 20km</option>
                       </select>
                     </div>
-                    <div className="nurse-list" style={{ maxHeight: "400px", overflowY: "auto", marginBottom: "16px", paddingRight: "8px" }}>
+                    <div className="nurse-list" style={{ maxHeight: "450px", overflowY: "auto", marginBottom: "16px", paddingRight: "8px" }}>
                       {getFilteredNurses().length === 0 ? (
                         <p style={{ textAlign: "center", color: "var(--text-muted)", padding: "20px" }}>No nurses match your filters</p>
                       ) : (
-                        <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>
                           {getFilteredNurses().map(nurse => (
                             <div 
                               key={nurse.id}
-                              onClick={() => setSelectedNurse(nurse)}
-                              onMouseEnter={() => setHoveredNurse(nurse.id)}
-                              onMouseLeave={() => setHoveredNurse(null)}
                               className={`nurse-card ${selectedNurse?.id === nurse.id ? 'selected' : ''}`}
                               style={{
-                                padding: "16px",
-                                borderRadius: "12px",
+                                borderRadius: "16px",
                                 cursor: "pointer",
-                                background: selectedNurse?.id === nurse.id ? "var(--accent-light)" : (hoveredNurse === nurse.id ? "var(--surface)" : "#ffffff"),
-                                border: selectedNurse?.id === nurse.id ? "2px solid var(--accent)" : (hoveredNurse === nurse.id ? "2px solid var(--accent)" : "1px solid var(--line)"),
-                                boxShadow: selectedNurse?.id === nurse.id ? "0 4px 12px rgba(0,0,0,0.15)" : (hoveredNurse === nurse.id ? "0 4px 12px rgba(0,0,0,0.12)" : "0 2px 8px rgba(0,0,0,0.08)"),
-                                transform: selectedNurse?.id === nurse.id ? "translateY(-2px)" : (hoveredNurse === nurse.id ? "translateY(-1px)" : "translateY(0)"),
-                                transition: "all 0.2s ease",
-                                width: "100%"
+                                background: "#ffffff",
+                                border: selectedNurse?.id === nurse.id ? "2px solid var(--green)" : "1px solid var(--line)",
+                                boxShadow: selectedNurse?.id === nurse.id ? "0 8px 24px rgba(10, 119, 104, 0.15)" : "0 2px 8px rgba(0,0,0,0.08)",
+                                transition: "all 0.3s ease",
+                                overflow: "hidden",
+                                position: "relative"
                               }}
+                              onMouseEnter={() => setHoveredNurse(nurse.id)}
+                              onMouseLeave={() => setHoveredNurse(null)}
                             >
-                              <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "12px" }}>
-                                <div style={{ 
-                                  position: "relative",
-                                  width: "50px",
-                                  height: "50px",
-                                  borderRadius: "50%",
-                                  background: "var(--accent-light)",
-                                  display: "flex",
-                                  alignItems: "center",
-                                  justifyContent: "center",
-                                  fontSize: "28px",
-                                  flexShrink: 0
-                                }}>
-                                  {nurse.profilePicture}
-                                  {nurse.verified && (
-                                    <div style={{
-                                      position: "absolute",
-                                      bottom: "-2px",
-                                      right: "-2px",
-                                      width: "18px",
-                                      height: "18px",
-                                      background: "#10b981",
-                                      borderRadius: "50%",
-                                      display: "flex",
-                                      alignItems: "center",
-                                      justifyContent: "center",
-                                      fontSize: "11px",
-                                      border: "2px solid #ffffff"
-                                    }}>
-                                      <span className="material-icons">check_circle</span>
-                                    </div>
-                                  )}
-                                </div>
-                                <div style={{ flex: 1, minWidth: 0 }}>
-                                  <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
-                                    <strong style={{ fontSize: "15px" }}>{nurse.name}</strong>
-                                    {nurse.verified && (
-                                      <span style={{ 
-                                        background: "#10b981", 
-                                        color: "#ffffff", 
-                                        fontSize: "9px", 
-                                        padding: "2px 5px", 
-                                        borderRadius: "4px",
-                                        fontWeight: "600",
-                                        flexShrink: 0
-                                      }}>
-                                        Verified
-                                      </span>
-                                    )}
-                                  </div>
-                                  <div style={{ display: "flex", alignItems: "center", gap: "4px", marginTop: "4px" }}>
-                                    <span style={{ fontSize: "13px" }}>⭐ {nurse.rating}</span>
-                                    <span style={{ color: "var(--text-muted)", fontSize: "12px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>• {nurse.specialization}</span>
-                                  </div>
-                                </div>
-                              </div>
-                              <div style={{ 
-                                display: "flex", 
-                                justifyContent: "space-between", 
+                              {/* Activity Status Indicator */}
+                              <div style={{
+                                position: "absolute",
+                                top: "12px",
+                                right: "12px",
+                                display: "flex",
                                 alignItems: "center",
-                                paddingTop: "10px",
-                                borderTop: "1px solid var(--line)"
+                                gap: "6px",
+                                background: "rgba(255,255,255,0.95)",
+                                padding: "4px 8px",
+                                borderRadius: "20px",
+                                fontSize: "12px",
+                                fontWeight: "600",
+                                zIndex: 1,
+                                boxShadow: "0 2px 8px rgba(0,0,0,0.1)"
                               }}>
-                                <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>
-                                  <span className="material-icons" style={{fontSize: '14px', verticalAlign: 'middle', marginRight: '4px'}}>location_on</span> {nurse.distance}km away
+                                <span style={{
+                                  width: "8px",
+                                  height: "8px",
+                                  borderRadius: "50%",
+                                  background: nurse.active ? "#10b981" : "#9ca3af",
+                                  animation: nurse.active ? "pulse 2s infinite" : "none"
+                                }}></span>
+                                <span style={{ color: nurse.active ? "#10b981" : "#9ca3af" }}>
+                                  {nurse.active ? "Online" : "Offline"}
                                 </span>
-                                <button style={{
-                                  padding: "6px 12px",
-                                  background: selectedNurse?.id === nurse.id ? "var(--accent)" : (hoveredNurse === nurse.id ? "var(--accent-light)" : "transparent"),
-                                  color: selectedNurse?.id === nurse.id ? "#ffffff" : "var(--accent)",
-                                  border: selectedNurse?.id === nurse.id ? "none" : "1px solid var(--accent)",
-                                  borderRadius: "6px",
-                                  fontSize: "12px",
-                                  fontWeight: "600",
-                                  cursor: "pointer",
-                                  flexShrink: 0
+                              </div>
+
+                              {/* Profile Image */}
+                              <div style={{ position: "relative", height: "160px", overflow: "hidden" }}>
+                                <img 
+                                  src={nurse.profilePicture} 
+                                  alt={nurse.name}
+                                  style={{ 
+                                    width: "100%", 
+                                    height: "100%", 
+                                    objectFit: "cover",
+                                    transition: "transform 0.3s ease"
+                                  }}
+                                />
+                                {nurse.verified && (
+                                  <div style={{
+                                    position: "absolute",
+                                    bottom: "12px",
+                                    left: "12px",
+                                    background: "#10b981",
+                                    color: "#ffffff",
+                                    padding: "4px 10px",
+                                    borderRadius: "20px",
+                                    fontSize: "11px",
+                                    fontWeight: "600",
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: "4px",
+                                    boxShadow: "0 2px 8px rgba(0,0,0,0.2)"
+                                  }}>
+                                    <span className="material-icons" style={{ fontSize: "14px" }}>verified</span>
+                                    Verified
+                                  </div>
+                                )}
+                              </div>
+
+                              {/* Card Content */}
+                              <div style={{ padding: "16px" }}>
+                                <div style={{ marginBottom: "8px" }}>
+                                  <strong style={{ fontSize: "16px", color: "var(--ink)", marginBottom: "4px", display: "block" }}>
+                                    {nurse.name}
+                                  </strong>
+                                  <div style={{ display: "flex", alignItems: "center", gap: "4px", color: "var(--muted)", fontSize: "13px" }}>
+                                    <span className="material-icons" style={{ fontSize: "16px", color: "#f59e0b" }}>star</span>
+                                    <span>{nurse.rating}</span>
+                                    <span style={{ margin: "0 4px" }}>•</span>
+                                    <span>{nurse.specialization}</span>
+                                  </div>
+                                </div>
+
+                                <div style={{ 
+                                  fontSize: "12px", 
+                                  color: "var(--muted)", 
+                                  marginBottom: "12px",
+                                  lineHeight: "1.4",
+                                  display: "-webkit-box",
+                                  WebkitLineClamp: 2,
+                                  WebkitBoxOrient: "vertical",
+                                  overflow: "hidden"
                                 }}>
-                                  {selectedNurse?.id === nurse.id ? "Selected" : "Select"}
-                                </button>
+                                  {nurse.bio}
+                                </div>
+
+                                <div style={{ 
+                                  display: "flex", 
+                                  alignItems: "center", 
+                                  gap: "4px",
+                                  fontSize: "12px",
+                                  color: "var(--muted)",
+                                  marginBottom: "12px",
+                                  paddingBottom: "12px",
+                                  borderBottom: "1px solid var(--line)"
+                                }}>
+                                  <span className="material-icons" style={{ fontSize: "14px" }}>location_on</span>
+                                  <span>{nurse.distance}km away</span>
+                                </div>
+
+                                {/* Action Buttons */}
+                                <div style={{ display: "flex", gap: "8px" }}>
+                                  <button
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      // Open profile modal or navigate to profile
+                                      alert(`View profile for ${nurse.name}`);
+                                    }}
+                                    style={{
+                                      flex: 1,
+                                      padding: "10px",
+                                      background: "transparent",
+                                      color: "var(--green)",
+                                      border: "1px solid var(--green)",
+                                      borderRadius: "8px",
+                                      fontSize: "13px",
+                                      fontWeight: "600",
+                                      cursor: "pointer",
+                                      transition: "all 0.2s ease"
+                                    }}
+                                    onMouseEnter={(e) => {
+                                      e.currentTarget.style.background = "var(--mint)";
+                                    }}
+                                    onMouseLeave={(e) => {
+                                      e.currentTarget.style.background = "transparent";
+                                    }}
+                                  >
+                                    View Profile
+                                  </button>
+                                  <button
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setSelectedNurse(nurse);
+                                    }}
+                                    style={{
+                                      flex: 1,
+                                      padding: "10px",
+                                      background: selectedNurse?.id === nurse.id ? "var(--green)" : "transparent",
+                                      color: selectedNurse?.id === nurse.id ? "#ffffff" : "var(--green)",
+                                      border: selectedNurse?.id === nurse.id ? "none" : "1px solid var(--green)",
+                                      borderRadius: "8px",
+                                      fontSize: "13px",
+                                      fontWeight: "600",
+                                      cursor: "pointer",
+                                      transition: "all 0.2s ease"
+                                    }}
+                                    onMouseEnter={(e) => {
+                                      if (selectedNurse?.id !== nurse.id) {
+                                        e.currentTarget.style.background = "var(--mint)";
+                                      }
+                                    }}
+                                    onMouseLeave={(e) => {
+                                      if (selectedNurse?.id !== nurse.id) {
+                                        e.currentTarget.style.background = "transparent";
+                                      }
+                                    }}
+                                  >
+                                    {selectedNurse?.id === nurse.id ? "Selected" : "Select"}
+                                  </button>
+                                </div>
                               </div>
                             </div>
                           ))}
