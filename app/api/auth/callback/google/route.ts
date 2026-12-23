@@ -69,7 +69,8 @@ export async function GET(request: NextRequest) {
       picture: userInfo.picture,
     });
 
-    return NextResponse.redirect(`/register?${params.toString()}`);
+    const redirectUrl = `${request.nextUrl.origin}/register?${params.toString()}`;
+    return NextResponse.redirect(redirectUrl);
   } catch (error) {
     return NextResponse.json({ 
       error: 'Google OAuth error',
