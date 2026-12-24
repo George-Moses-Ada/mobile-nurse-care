@@ -769,14 +769,14 @@ export default function Home() {
                                   <button
                                     onClick={(e) => {
                                       e.stopPropagation();
-                                      router.push(`/book?nurseId=${nurse.id}`);
+                                      setSelectedNurse(nurse);
                                     }}
                                     style={{
                                       flex: 1,
                                       padding: "10px",
-                                      background: "var(--green)",
-                                      color: "#ffffff",
-                                      border: "none",
+                                      background: selectedNurse?.id === nurse.id ? "var(--green)" : "transparent",
+                                      color: selectedNurse?.id === nurse.id ? "#ffffff" : "var(--green)",
+                                      border: selectedNurse?.id === nurse.id ? "none" : "1px solid var(--green)",
                                       borderRadius: "8px",
                                       fontSize: "13px",
                                       fontWeight: "600",
@@ -785,7 +785,7 @@ export default function Home() {
                                     }}
 
                                   >
-                                    Book Now
+                                    {selectedNurse?.id === nurse.id ? "Selected" : "Select"}
                                   </button>
                                 </div>
                               </div>
