@@ -50,7 +50,7 @@ function BookingPageContent() {
     ];
     setServices(mockServices);
 
-    // Pre-select service if provided
+    // Pre-select service if provided, but always start at step 1
     if (serviceId) {
       const foundService = mockServices.find(s => s.id === parseInt(serviceId || ""));
       if (foundService) {
@@ -59,7 +59,6 @@ function BookingPageContent() {
         const basePrice = foundService.price;
         const homeVisitFee = foundService.modes[0] === "Home visit" ? 3000 : 0;
         setTotal(basePrice + homeVisitFee);
-        setStep(2); // Skip service selection step
       }
     } else {
       setSelectedService(mockServices[0]);
@@ -67,6 +66,8 @@ function BookingPageContent() {
       const homeVisitFee = mockServices[0].modes[0] === "Home visit" ? 3000 : 0;
       setTotal(basePrice + homeVisitFee);
     }
+    // Always start at step 1 (service selection)
+    setStep(1);
 
     // Load nurses
     const mockNurses: Nurse[] = [

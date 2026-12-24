@@ -146,13 +146,18 @@ export default function Home() {
     };
   }, [selected]);
 
-  function book(service: Service = services[0]) {
+  function book(service?: Service) {
     if (!user) {
       router.push("/login");
       return;
     }
-    // Navigate to booking page with service ID
-    router.push(`/book?serviceId=${service.id}`);
+    // Navigate to booking page - always start from service selection
+    // If a service is provided, it will be passed as a query param for pre-selection
+    if (service) {
+      router.push(`/book?serviceId=${service.id}`);
+    } else {
+      router.push("/book");
+    }
   }
 
   function getCurrentLocation() {
