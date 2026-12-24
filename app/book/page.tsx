@@ -295,8 +295,8 @@ function BookingPageContent() {
         </div>
       )}
 
-      {/* Step 1: Select Service (only if not pre-selected) */}
-      {step === 1 && !serviceId && (
+      {/* Step 1: Select Service */}
+      {step === 1 && (
         <div style={{ background: "#fff", borderRadius: "16px", padding: "24px", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }}>
           <h2 style={{ fontSize: "24px", margin: "0 0 24px 0", color: "var(--ink)" }}>Select Service</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "16px" }}>
