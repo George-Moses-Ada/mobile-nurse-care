@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { useAuth } from "./auth-context";
 
 type Appointment = {
@@ -18,6 +19,7 @@ type Appointment = {
 };
 
 export default function PatientDashboard({ onBack }: { onBack: () => void }) {
+  const router = useRouter();
   const { user } = useAuth();
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [loading, setLoading] = useState(true);
@@ -249,7 +251,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
               <p>No appointments found</p>
               <button 
                 className="primary" 
-                onClick={onBack}
+                onClick={() => router.push("/book")}
                 style={{ marginTop: "16px" }}
               >
                 Book an appointment
