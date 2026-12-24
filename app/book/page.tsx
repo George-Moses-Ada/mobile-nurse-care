@@ -35,6 +35,8 @@ function BookingPageContent() {
   const [loadingLocation, setLoadingLocation] = useState(false);
   const [locationSearch, setLocationSearch] = useState("");
   const [locationSuggestions, setLocationSuggestions] = useState<string[]>([]);
+  const [processingPayment, setProcessingPayment] = useState(false);
+  const [total, setTotal] = useState(0);
 
   useEffect(() => {
     // Load services
@@ -54,10 +56,16 @@ function BookingPageContent() {
       if (foundService) {
         setSelectedService(foundService);
         setMode(foundService.modes[0]);
+        const basePrice = foundService.price;
+        const homeVisitFee = foundService.modes[0] === "Home visit" ? 3000 : 0;
+        setTotal(basePrice + homeVisitFee);
         setStep(2); // Skip service selection step
       }
     } else {
       setSelectedService(mockServices[0]);
+      const basePrice = mockServices[0].price;
+      const homeVisitFee = mockServices[0].modes[0] === "Home visit" ? 3000 : 0;
+      setTotal(basePrice + homeVisitFee);
     }
 
     // Load nurses
@@ -173,22 +181,51 @@ function BookingPageContent() {
       return;
     }
 
-    // In production, this would submit to an API
-    console.log("Booking submitted:", {
-      service: selectedService.name,
-      nurse: selectedNurse.name,
-      mode,
-      date: selectedDay,
-      time: selectedTime,
-      location,
-      patientName,
-      patientPhone,
-      patientAddress,
-      patientNotes,
-      uploadedFiles,
-    });
+    // Move to payment step
+    setStep(7);
+  };
 
-    setComplete(true);
+  const handlePayment = async () => {
+    setProcessingPayment(true);
+    setError("");
+
+    try {
+      // Create appointment
+      const appointmentData = {
+        userId: user?.id,
+        service: selectedService?.name,
+        serviceId: selectedService?.id,
+        nurseId: selectedNurse?.id,
+        nurseName: selectedNurse?.name,
+        mode,
+        date: selectedDay,
+        time: selectedTime,
+        location: location?.address,
+        patientName,
+        patientPhone,
+        patientAddress,
+        patientNotes,
+        total,
+        status: "confirmed"
+      };
+
+      const res = await fetch("/api/appointments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(appointmentData)
+      });
+
+      if (res.ok) {
+        setComplete(true);
+      } else {
+        const data = await res.json();
+        setError("Failed to create appointment: " + (data.error || "Unknown error"));
+      }
+    } catch (error) {
+      setError("Payment failed: " + error);
+    } finally {
+      setProcessingPayment(false);
+    }
   };
 
   if (!user) {
@@ -312,7 +349,12 @@ function BookingPageContent() {
             {selectedService?.modes.map((m) => (
               <button
                 key={m}
-                onClick={() => setMode(m)}
+                onClick={() => {
+                  setMode(m);
+                  const basePrice = selectedService?.price || 0;
+                  const homeVisitFee = m === "Home visit" ? 3000 : 0;
+                  setTotal(basePrice + homeVisitFee);
+                }}
                 style={{
                   flex: 1,
                   padding: "20px",
@@ -587,13 +629,11 @@ function BookingPageContent() {
             {nurses.map((nurse) => (
               <div
                 key={nurse.id}
-                onClick={() => setSelectedNurse(nurse)}
                 style={{
                   padding: "16px",
                   borderRadius: "12px",
                   border: selectedNurse?.id === nurse.id ? "2px solid var(--green)" : "1px solid var(--line)",
                   background: selectedNurse?.id === nurse.id ? "var(--mint)" : "#fff",
-                  cursor: "pointer",
                   transition: "all 0.2s ease"
                 }}
               >
@@ -608,11 +648,45 @@ function BookingPageContent() {
                     <div style={{ fontSize: "13px", color: "var(--muted)" }}>{nurse.specialization}</div>
                   </div>
                 </div>
-                <div style={{ display: "flex", alignItems: "center", gap: "4px", fontSize: "14px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "4px", fontSize: "14px", marginBottom: "12px" }}>
                   <span className="material-icons" style={{ fontSize: "16px", color: "#f59e0b" }}>star</span>
                   <span>{nurse.rating}</span>
                   <span style={{ margin: "0 4px" }}>•</span>
                   <span>{nurse.distance}km away</span>
+                </div>
+                <div style={{ display: "flex", gap: "8px" }}>
+                  <button
+                    onClick={() => router.push(`/nurse/${nurse.id}`)}
+                    style={{
+                      flex: 1,
+                      padding: "10px",
+                      background: "transparent",
+                      color: "var(--green)",
+                      border: "1px solid var(--green)",
+                      borderRadius: "8px",
+                      fontSize: "13px",
+                      fontWeight: "600",
+                      cursor: "pointer"
+                    }}
+                  >
+                    View Profile
+                  </button>
+                  <button
+                    onClick={() => setSelectedNurse(nurse)}
+                    style={{
+                      flex: 1,
+                      padding: "10px",
+                      background: selectedNurse?.id === nurse.id ? "var(--green)" : "transparent",
+                      color: selectedNurse?.id === nurse.id ? "#ffffff" : "var(--green)",
+                      border: selectedNurse?.id === nurse.id ? "none" : "1px solid var(--green)",
+                      borderRadius: "8px",
+                      fontSize: "13px",
+                      fontWeight: "600",
+                      cursor: "pointer"
+                    }}
+                  >
+                    {selectedNurse?.id === nurse.id ? "Selected" : "Select"}
+                  </button>
                 </div>
               </div>
             ))}
@@ -866,10 +940,91 @@ function BookingPageContent() {
                   cursor: "pointer"
                 }}
               >
-                Confirm Booking
+                Continue to Payment
               </button>
             </div>
           </form>
+        </div>
+      )}
+
+      {/* Step 7: Payment */}
+      {step === 7 && (
+        <div style={{ background: "#fff", borderRadius: "16px", padding: "24px", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }}>
+          <h2 style={{ fontSize: "24px", margin: "0 0 24px 0", color: "var(--ink)" }}>Payment</h2>
+          
+          <div style={{ 
+            background: "var(--cream)", 
+            padding: "24px", 
+            borderRadius: "12px", 
+            marginBottom: "24px"
+          }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
+              <span style={{ fontSize: "16px", color: "var(--ink)" }}>Service price</span>
+              <span style={{ fontSize: "16px", fontWeight: "600", color: "var(--ink)" }}>₦{selectedService?.price.toLocaleString()}</span>
+            </div>
+            {mode === "Home visit" && (
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
+                <span style={{ fontSize: "16px", color: "var(--ink)" }}>Home visit fee</span>
+                <span style={{ fontSize: "16px", fontWeight: "600", color: "var(--ink)" }}>₦3,000</span>
+              </div>
+            )}
+            <div style={{ 
+              display: "flex", 
+              justifyContent: "space-between", 
+              alignItems: "center", 
+              paddingTop: "16px", 
+              borderTop: "1px solid var(--line)" 
+            }}>
+              <span style={{ fontSize: "18px", fontWeight: "700", color: "var(--ink)" }}>Total amount</span>
+              <span style={{ fontSize: "24px", fontWeight: "700", color: "var(--green)" }}>₦{total.toLocaleString()}</span>
+            </div>
+          </div>
+
+          <div style={{ marginBottom: "24px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "16px", border: "1px solid var(--line)", borderRadius: "8px" }}>
+              <span className="material-icons" style={{ fontSize: "24px", color: "var(--green)" }}>credit_card</span>
+              <div>
+                <div style={{ fontSize: "16px", fontWeight: "600", color: "var(--ink)" }}>Paystack Secure Payment</div>
+                <div style={{ fontSize: "14px", color: "var(--muted)" }}>Pay securely with your card or bank account</div>
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: "flex", gap: "16px" }}>
+            <button
+              onClick={() => setStep(6)}
+              style={{
+                flex: 1,
+                padding: "16px",
+                background: "transparent",
+                color: "var(--ink)",
+                border: "1px solid var(--line)",
+                borderRadius: "12px",
+                fontSize: "16px",
+                fontWeight: "600",
+                cursor: "pointer"
+              }}
+            >
+              Back
+            </button>
+            <button
+              onClick={handlePayment}
+              disabled={processingPayment}
+              style={{
+                flex: 1,
+                padding: "16px",
+                background: processingPayment ? "var(--line)" : "var(--green)",
+                color: processingPayment ? "var(--muted)" : "#fff",
+                border: "none",
+                borderRadius: "12px",
+                fontSize: "16px",
+                fontWeight: "700",
+                cursor: processingPayment ? "not-allowed" : "pointer"
+              }}
+            >
+              {processingPayment ? "Processing..." : `Pay ₦${total.toLocaleString()}`}
+            </button>
+          </div>
         </div>
       )}
     </div>
