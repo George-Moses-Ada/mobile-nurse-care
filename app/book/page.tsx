@@ -193,7 +193,7 @@ function BookingPageContent() {
       // Create appointment
       const appointmentData = {
         userId: user?.id,
-        service: selectedService?.name,
+        serviceName: selectedService?.name,
         serviceId: selectedService?.id,
         nurseId: selectedNurse?.id,
         nurseName: selectedNurse?.name,
