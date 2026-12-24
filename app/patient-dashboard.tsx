@@ -9,7 +9,7 @@ type Appointment = {
   date: string;
   time: string;
   mode: string;
-  status: "pending" | "confirmed" | "in_progress" | "completed" | "cancelled";
+  status: "pending" | "confirmed" | "processing" | "in_progress" | "completed" | "cancelled";
   nurseId: number;
   totalAmount: number;
   paymentStatus: string;
@@ -105,22 +105,45 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
 
   const getStatusColor = (status: string) => {
     switch (status) {
+      case "pending": return "#f59e0b";
       case "confirmed": return "#10b981";
-      case "in_progress": return "#3b82f6";
+      case "processing": return "#3b82f6";
+      case "in_progress": return "#8b5cf6";
       case "completed": return "#22c55e";
       case "cancelled": return "#ef4444";
-      default: return "#f59e0b";
+      default: return "#6b7280";
     }
   };
 
   const getStatusIcon = (status: string) => {
     switch (status) {
+      case "pending": return "schedule";
       case "confirmed": return "check_circle";
-      case "in_progress": return "schedule";
+      case "processing": return "hourglass_empty";
+      case "in_progress": return "videocam";
       case "completed": return "check_circle";
       case "cancelled": return "cancel";
-      default: return "schedule";
+      default: return "help";
     }
+  };
+
+  const getStatusLabel = (status: string) => {
+    switch (status) {
+      case "pending": return "Pending";
+      case "confirmed": return "Confirmed";
+      case "processing": return "Processing";
+      case "in_progress": return "In Progress";
+      case "completed": return "Completed";
+      case "cancelled": return "Cancelled";
+      default: return "Unknown";
+    }
+  };
+
+  const statusFlow = ["pending", "confirmed", "processing", "in_progress", "completed"];
+
+  const getStatusProgress = (status: string) => {
+    const index = statusFlow.indexOf(status);
+    return index >= 0 ? index : 0;
   };
 
   if (isInVideoCall) {
@@ -289,8 +312,78 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
                       }}
                     >
                       <span className="material-icons" style={{fontSize: '14px'}}>{getStatusIcon(appointment.status)}</span>
-                      {appointment.status.replace("_", " ").replace(/\b\w/g, c => c.toUpperCase())}
+                      {getStatusLabel(appointment.status)}
                     </span>
+                  </div>
+
+                  {/* Status Progression Bar */}
+                  <div style={{ marginBottom: "16px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
+                      <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: "600" }}>Status Progress</span>
+                      <span style={{ fontSize: "12px", color: getStatusColor(appointment.status), fontWeight: "600" }}>
+                        {getStatusLabel(appointment.status)}
+                      </span>
+                    </div>
+                    <div style={{ display: "flex", gap: "4px", alignItems: "center" }}>
+                      {statusFlow.map((status, index) => {
+                        const currentIndex = getStatusProgress(appointment.status);
+                        const isCompleted = index <= currentIndex;
+                        const isCurrent = index === currentIndex;
+                        const isCancelled = appointment.status === "cancelled";
+                        
+                        return (
+                          <div key={status} style={{ flex: 1, display: "flex", alignItems: "center" }}>
+                            <div
+                              style={{
+                                width: "100%",
+                                height: "4px",
+                                background: isCancelled ? "#ef4444" : (isCompleted ? getStatusColor(appointment.status) : "#e5e7eb"),
+                                borderRadius: "2px",
+                                marginRight: index < statusFlow.length - 1 ? "4px" : "0",
+                                position: "relative"
+                              }}
+                            >
+                              {isCurrent && (
+                                <div style={{
+                                  position: "absolute",
+                                  top: "50%",
+                                  left: "50%",
+                                  transform: "translate(-50%, -50%)",
+                                  width: "12px",
+                                  height: "12px",
+                                  background: getStatusColor(appointment.status),
+                                  borderRadius: "50%",
+                                  border: "2px solid #fff",
+                                  boxShadow: "0 0 0 2px " + getStatusColor(appointment.status)
+                                }}></div>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <div style={{ display: "flex", justifyContent: "space-between", marginTop: "8px" }}>
+                      {statusFlow.map((status, index) => {
+                        const currentIndex = getStatusProgress(appointment.status);
+                        const isCompleted = index <= currentIndex;
+                        const isCurrent = index === currentIndex;
+                        
+                        return (
+                          <span 
+                            key={status}
+                            style={{ 
+                              fontSize: "10px", 
+                              color: isCompleted ? getStatusColor(appointment.status) : "#9ca3af",
+                              fontWeight: isCurrent ? "700" : "400",
+                              textAlign: "center",
+                              flex: 1
+                            }}
+                          >
+                            {status.charAt(0).toUpperCase() + status.slice(1).replace("_", " ")}
+                          </span>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   {appointment.mode === "Online" && appointment.status === "confirmed" && (
