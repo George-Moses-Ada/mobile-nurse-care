@@ -347,7 +347,7 @@ export default function BookingPage() {
                 borderRadius: "12px",
                 fontSize: "16px",
                 fontWeight: "700",
-                cursor: pointer"
+                cursor: "pointer"
               }}
             >
               Continue
@@ -510,7 +510,7 @@ export default function BookingPage() {
                   borderRadius: "12px",
                   fontSize: "16px",
                   fontWeight: "700",
-                  cursor: pointer"
+                  cursor: "pointer"
                 }}
               >
                 Confirm Booking
