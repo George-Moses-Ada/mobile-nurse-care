@@ -151,8 +151,8 @@ export default function Home() {
       router.push("/login");
       return;
     }
-    // Navigate to booking page instead of modal
-    router.push("/book");
+    // Navigate to booking page with service ID
+    router.push(`/book?serviceId=${service.id}`);
   }
 
   function getCurrentLocation() {
