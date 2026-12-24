@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { useAuth } from "./auth-context";
 import PatientDashboard from "./patient-dashboard";
 
@@ -9,6 +10,7 @@ const days = [{ day: "MON", date: "17" }, { day: "TUE", date: "18" }, { day: "WE
 const times = ["9:00 AM", "10:30 AM", "12:00 PM", "2:00 PM", "3:30 PM", "5:00 PM"];
 
 export default function Home() {
+  const router = useRouter();
   const { user, logout } = useAuth();
   const [services, setServices] = useState<Service[]>([]);
   const [loadingServices, setLoadingServices] = useState(true);
@@ -146,16 +148,11 @@ export default function Home() {
 
   function book(service: Service = services[0]) {
     if (!user) {
-      window.location.href = "/login";
+      router.push("/login");
       return;
     }
-    setSelected(service);
-    setMode(service.modes[0]);
-    setStep(1);
-    setComplete(false);
-    setLocation(null);
-    setSelectedNurse(null);
-    setLocationSearch("");
+    // Navigate to booking page instead of modal
+    router.push("/book");
   }
 
   function getCurrentLocation() {
@@ -751,8 +748,7 @@ export default function Home() {
                                   <button
                                     onClick={(e) => {
                                       e.stopPropagation();
-                                      // Open profile modal or navigate to profile
-                                      alert(`View profile for ${nurse.name}`);
+                                      router.push(`/nurse/${nurse.id}`);
                                     }}
                                     style={{
                                       flex: 1,
@@ -773,14 +769,14 @@ export default function Home() {
                                   <button
                                     onClick={(e) => {
                                       e.stopPropagation();
-                                      setSelectedNurse(nurse);
+                                      router.push(`/book?nurseId=${nurse.id}`);
                                     }}
                                     style={{
                                       flex: 1,
                                       padding: "10px",
-                                      background: selectedNurse?.id === nurse.id ? "var(--green)" : "transparent",
-                                      color: selectedNurse?.id === nurse.id ? "#ffffff" : "var(--green)",
-                                      border: selectedNurse?.id === nurse.id ? "none" : "1px solid var(--green)",
+                                      background: "var(--green)",
+                                      color: "#ffffff",
+                                      border: "none",
                                       borderRadius: "8px",
                                       fontSize: "13px",
                                       fontWeight: "600",
@@ -789,7 +785,7 @@ export default function Home() {
                                     }}
 
                                   >
-                                    {selectedNurse?.id === nurse.id ? "Selected" : "Select"}
+                                    Book Now
                                   </button>
                                 </div>
                               </div>
