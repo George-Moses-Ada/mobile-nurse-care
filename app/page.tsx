@@ -815,13 +815,12 @@ export default function Home() {
                           alert("Please select a nurse");
                           return;
                         }
-                        setStep(5);
+                        router.push(`/book?nurseId=${selectedNurse.id}`);
                       }}
                       disabled={!selectedNurse}
                     >
-                      Continue →
+                      Book Appointment →
                     </button>
-                    <button className="text-link" onClick={() => setStep(3)} style={{ marginTop: "12px" }}>← Back to date & time</button>
                   </div>
                 )}
                 {step === 5 && (
