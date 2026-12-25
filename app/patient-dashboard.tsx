@@ -130,8 +130,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
           left: 0,
           top: 0,
           zIndex: 100,
-          transition: "transform 0.3s ease",
-          transform: sidebarOpen ? "translateX(0)" : "translateX(-100%)"
+          transition: "transform 0.3s ease"
         }}
       >
         {/* Logo */}
