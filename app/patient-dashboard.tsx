@@ -217,7 +217,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
       </div>
 
       {/* Main Content */}
-      <div style={{ flex: 1, marginLeft: "280px", transition: "margin-left 0.3s ease", "@media (max-width: 1024px)": { marginLeft: "0" } }}>
+      <div className="main-content" style={{ flex: 1, marginLeft: "280px", transition: "margin-left 0.3s ease" }}>
         {/* Header */}
         <div className="dashboard-header"
           style={{
