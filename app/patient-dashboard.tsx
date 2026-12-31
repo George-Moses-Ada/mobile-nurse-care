@@ -25,7 +25,6 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
   const [loading, setLoading] = useState(true);
   const [selectedAppointment, setSelectedAppointment] = useState<Appointment | null>(null);
   const [activeTab, setActiveTab] = useState<"upcoming" | "past" | "all">("upcoming");
-  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     async function fetchAppointments() {
@@ -81,44 +80,11 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
 
   return (
     <div style={{ display: "flex", minHeight: "100vh", background: "#f5f5f5" }}>
-      {/* Mobile Menu Button */}
-      <button
-        onClick={() => setSidebarOpen(!sidebarOpen)}
-        className="mobile-menu-btn"
-        style={{
-          position: "fixed",
-          top: "16px",
-          left: "16px",
-          zIndex: 200,
-          background: "#fff",
-          border: "1px solid #e5e7eb",
-          borderRadius: "8px",
-          padding: "12px",
-          cursor: "pointer",
-          display: "none"
-        }}
-      >
-        <span className="material-icons" style={{ fontSize: "24px", color: "#1f2937" }}>menu</span>
-      </button>
 
-      {/* Sidebar Overlay */}
-      {sidebarOpen && (
-        <div
-          onClick={() => setSidebarOpen(false)}
-          className="sidebar-overlay"
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0,0,0,0.5)",
-            zIndex: 150,
-            display: "none"
-          }}
-        />
-      )}
 
       {/* Sidebar */}
       <div
-        className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`}
+        className="sidebar"
         style={{
           width: "280px",
           background: "#fff",
@@ -129,8 +95,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
           height: "100vh",
           left: 0,
           top: 0,
-          zIndex: 100,
-          transition: "transform 0.3s ease"
+          zIndex: 100
         }}
       >
         {/* Logo */}
@@ -220,7 +185,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
         {/* Dashboard Content */}
         <div className="dashboard-content" style={{ padding: "32px" }}>
           {/* Welcome Section */}
-          <div style={{ marginBottom: "32px" }}>
+          <div className="welcome-section" style={{ marginBottom: "32px" }}>
             <h1 className="dashboard-welcome-title" style={{ fontSize: "32px", fontWeight: "700", color: "#1f2937", marginBottom: "8px" }}>
               Welcome back, {user?.name || "George"} 👋
             </h1>
