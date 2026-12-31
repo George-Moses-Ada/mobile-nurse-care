@@ -149,7 +149,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
         </div>
 
         {/* Bottom Section */}
-        <div style={{ padding: "24px", borderTop: "1px solid #e5e7eb" }}>
+        <div className="sidebar-bottom" style={{ padding: "24px", borderTop: "1px solid #e5e7eb" }}>
           <div style={{
             background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
             padding: "20px",
@@ -181,7 +181,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
       </div>
 
       {/* Main Content */}
-      <div className="main-content" style={{ flex: 1, marginLeft: "280px", transition: "margin-left 0.3s ease" }}>
+      <div className="main-content" style={{ flex: 1, marginLeft: "280px" }}>
         {/* Dashboard Content */}
         <div className="dashboard-content" style={{ padding: "32px" }}>
           {/* Welcome Section */}
@@ -196,7 +196,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
 
           {/* Summary Cards */}
           <div className="summary-cards" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "24px", marginBottom: "32px" }}>
-            <div style={{ background: "#fff", borderRadius: "16px", padding: "24px", border: "1px solid #e5e7eb" }}>
+            <div className="summary-card" style={{ background: "#fff", borderRadius: "16px", padding: "24px", border: "1px solid #e5e7eb" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
                 <div style={{ width: "48px", height: "48px", borderRadius: "12px", background: "#e6f4f1", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <span className="material-icons" style={{ fontSize: "24px", color: "#10b981" }}>event</span>
@@ -207,7 +207,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
                 </div>
               </div>
             </div>
-            <div style={{ background: "#fff", borderRadius: "16px", padding: "24px", border: "1px solid #e5e7eb" }}>
+            <div className="summary-card" style={{ background: "#fff", borderRadius: "16px", padding: "24px", border: "1px solid #e5e7eb" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
                 <div style={{ width: "48px", height: "48px", borderRadius: "12px", background: "#d1fae5", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <span className="material-icons" style={{ fontSize: "24px", color: "#10b981" }}>check_circle</span>
@@ -218,7 +218,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
                 </div>
               </div>
             </div>
-            <div style={{ background: "#fff", borderRadius: "16px", padding: "24px", border: "1px solid #e5e7eb" }}>
+            <div className="summary-card" style={{ background: "#fff", borderRadius: "16px", padding: "24px", border: "1px solid #e5e7eb" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
                 <div style={{ width: "48px", height: "48px", borderRadius: "12px", background: "#ede9fe", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <span className="material-icons" style={{ fontSize: "24px", color: "#8b5cf6" }}>videocam</span>
@@ -229,7 +229,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
                 </div>
               </div>
             </div>
-            <div style={{ background: "#fff", borderRadius: "16px", padding: "24px", border: "1px solid #e5e7eb" }}>
+            <div className="summary-card" style={{ background: "#fff", borderRadius: "16px", padding: "24px", border: "1px solid #e5e7eb" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
                 <div style={{ width: "48px", height: "48px", borderRadius: "12px", background: "#fef3c7", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <span className="material-icons" style={{ fontSize: "24px", color: "#f59e0b" }}>schedule</span>
@@ -247,7 +247,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
             {/* Appointments Section */}
             <div className="appointments-section" style={{ background: "#fff", borderRadius: "16px", padding: "24px", border: "1px solid #e5e7eb" }}>
               <div className="appointments-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
-                <h2 style={{ fontSize: "20px", fontWeight: "700", color: "#1f2937", margin: 0 }}>My Appointments</h2>
+                <h2 className="appointments-title" style={{ fontSize: "20px", fontWeight: "700", color: "#1f2937", margin: 0 }}>My Appointments</h2>
                 <div className="appointment-tabs" style={{ display: "flex", gap: "8px" }}>
                   <button
                     onClick={() => setActiveTab("upcoming")}
