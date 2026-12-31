@@ -134,7 +134,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
         }}
       >
         {/* Logo */}
-        <div style={{ padding: "24px", borderBottom: "1px solid #e5e7eb" }}>
+        <div className="sidebar-logo" style={{ padding: "24px", borderBottom: "1px solid #e5e7eb" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
             <div style={{
               width: "40px",
@@ -152,7 +152,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
         </div>
 
         {/* Navigation */}
-        <div style={{ flex: 1, padding: "24px" }}>
+        <div className="sidebar-nav" style={{ flex: 1, padding: "24px" }}>
           <div style={{ fontSize: "12px", fontWeight: "600", color: "#6b7280", marginBottom: "16px", letterSpacing: "0.1em" }}>
             PATIENT PORTAL
           </div>
@@ -280,10 +280,10 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
           {/* Main Grid */}
           <div className="main-grid" style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "24px" }}>
             {/* Appointments Section */}
-            <div style={{ background: "#fff", borderRadius: "16px", padding: "24px", border: "1px solid #e5e7eb" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
+            <div className="appointments-section" style={{ background: "#fff", borderRadius: "16px", padding: "24px", border: "1px solid #e5e7eb" }}>
+              <div className="appointments-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
                 <h2 style={{ fontSize: "20px", fontWeight: "700", color: "#1f2937", margin: 0 }}>My Appointments</h2>
-                <div style={{ display: "flex", gap: "8px" }}>
+                <div className="appointment-tabs" style={{ display: "flex", gap: "8px" }}>
                   <button
                     onClick={() => setActiveTab("upcoming")}
                     style={{
@@ -414,9 +414,9 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
             </div>
 
             {/* Quick Actions */}
-            <div style={{ background: "#fff", borderRadius: "16px", padding: "24px", border: "1px solid #e5e7eb" }}>
+            <div className="quick-actions-section" style={{ background: "#fff", borderRadius: "16px", padding: "24px", border: "1px solid #e5e7eb" }}>
               <h2 style={{ fontSize: "20px", fontWeight: "700", color: "#1f2937", marginBottom: "24px" }}>Quick Actions</h2>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              <div className="quick-actions-list" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                 {quickActions.map((action, index) => (
                   <button
                     key={index}
