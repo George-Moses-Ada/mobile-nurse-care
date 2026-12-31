@@ -217,46 +217,6 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
 
       {/* Main Content */}
       <div className="main-content" style={{ flex: 1, marginLeft: "280px", transition: "margin-left 0.3s ease" }}>
-        {/* Header */}
-        <div className="dashboard-header"
-          style={{
-          background: "#fff",
-          borderBottom: "1px solid #e5e7eb",
-          padding: "16px 32px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between"
-        }}>
-          <div className="dashboard-nav-links" style={{ display: "flex", alignItems: "center", gap: "32px" }}>
-            <a href="#services" style={{ textDecoration: "none", color: "#6b7280", fontSize: "14px", fontWeight: "500" }}>Services</a>
-            <a href="#how" style={{ textDecoration: "none", color: "#6b7280", fontSize: "14px", fontWeight: "500" }}>How it works</a>
-            <a href="#about" style={{ textDecoration: "none", color: "#6b7280", fontSize: "14px", fontWeight: "500" }}>About us</a>
-          </div>
-          <div className="dashboard-user-section" style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-            <button style={{ background: "none", border: "none", cursor: "pointer", padding: "8px" }}>
-              <span className="material-icons" style={{ fontSize: "24px", color: "#6b7280" }}>notifications</span>
-            </button>
-            <div className="dashboard-user-profile" style={{ display: "flex", alignItems: "center", gap: "8px", padding: "8px 16px", borderRadius: "8px", background: "#f5f5f5", cursor: "pointer" }}>
-              <div style={{
-                width: "32px",
-                height: "32px",
-                borderRadius: "50%",
-                background: "#8b5cf6",
-                color: "#fff",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "14px",
-                fontWeight: "600"
-              }}>
-                GO
-              </div>
-              <span style={{ fontSize: "14px", fontWeight: "600", color: "#1f2937" }}>{user?.name || "George"}</span>
-              <span className="material-icons" style={{ fontSize: "20px", color: "#6b7280" }}>expand_more</span>
-            </div>
-          </div>
-        </div>
-
         {/* Dashboard Content */}
         <div className="dashboard-content" style={{ padding: "32px" }}>
           {/* Welcome Section */}
