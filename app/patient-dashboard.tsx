@@ -669,16 +669,16 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
       {/* Mobile Bottom Navigation - Only render on mobile */}
       {isMobile && (
         <div className="mobile-bottom-nav" style={{
-        position: "fixed",
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: "64px",
-        background: "#fff",
-        borderTop: "1px solid #e5e7eb",
-        zIndex: 2000,
-        paddingBottom: "env(safe-area-inset-bottom, 0px)"
-      }}>
+          position: "fixed",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: "64px",
+          background: "#fff",
+          borderTop: "1px solid #e5e7eb",
+          zIndex: 2000,
+          paddingBottom: "env(safe-area-inset-bottom, 0px)"
+        }}>
         <div style={{ display: "flex", justifyContent: "space-around", alignItems: "center", height: "100%" }}>
           {bottomNavItems.map((item) => (
             <button
