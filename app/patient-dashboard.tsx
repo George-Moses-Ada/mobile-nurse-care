@@ -3,6 +3,24 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "./auth-context";
 
+// Check if we're on mobile/tablet (screen width < 768px)
+const useIsMobile = () => {
+  const [isMobile, setIsMobile] = useState(false);
+  
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+  
+  return isMobile;
+};
+
 type Appointment = {
   id: number;
   nurseName: string;
@@ -21,10 +39,13 @@ type Appointment = {
 export default function PatientDashboard({ onBack }: { onBack: () => void }) {
   const router = useRouter();
   const { user } = useAuth();
+  const isMobile = useIsMobile();
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedAppointment, setSelectedAppointment] = useState<Appointment | null>(null);
   const [activeTab, setActiveTab] = useState<"upcoming" | "past" | "all">("upcoming");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeBottomNav, setActiveBottomNav] = useState("dashboard");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeBottomNav, setActiveBottomNav] = useState("dashboard");
 
@@ -90,7 +111,8 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
 
   return (
     <div className="dashboard-container" style={{ display: "flex", minHeight: "100vh", background: "#f5f5f5" }}>
-      {/* Desktop Sidebar */}
+      {/* Desktop Sidebar - Only render on desktop */}
+      {!isMobile && (
       <div className="desktop-sidebar-wrapper">
         <div className="desktop-sidebar" style={{
           width: "280px",
@@ -184,8 +206,10 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
         </div>
       </div>
       </div>
+      )}
 
-      {/* Mobile Header */}
+      {/* Mobile Header - Only render on mobile */}
+      {isMobile && (
       <div className="mobile-header" style={{
         display: "none",
         position: "fixed",
@@ -251,9 +275,10 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
           </div>
         </div>
       </div>
+      )}
 
-      {/* Mobile Menu Overlay */}
-      {mobileMenuOpen && (
+      {/* Mobile Menu Overlay - Only render on mobile */}
+      {isMobile && mobileMenuOpen && (
         <div
           onClick={() => setMobileMenuOpen(false)}
           className="mobile-menu-overlay"
@@ -266,8 +291,9 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
         />
       )}
 
-      {/* Mobile Menu Drawer */}
-      <div className={`mobile-menu-drawer ${mobileMenuOpen ? "open" : ""}`} style={{
+      {/* Mobile Menu Drawer - Only render on mobile */}
+      {isMobile && (
+        <div className={`mobile-menu-drawer ${mobileMenuOpen ? "open" : ""}`} style={{
         position: "fixed",
         top: 0,
         left: 0,
@@ -356,12 +382,14 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
           </button>
         </div>
       </div>
+      )}
 
       {/* Main Content */}
-      <div className="main-content" style={{ flex: 1, marginLeft: "280px" }}>
+      <div className="main-content" style={{ flex: 1, marginLeft: isMobile ? "0" : "280px" }}>
         {/* Dashboard Content */}
-        <div className="dashboard-content" style={{ padding: "32px" }}>
+        <div className="dashboard-content" style={{ padding: isMobile ? "16px" : "32px", paddingTop: isMobile ? "80px" : "32px" }}>
           {/* Welcome Section - Desktop Only */}
+          {!isMobile && (
           <div className="welcome-section" style={{ marginBottom: "32px" }}>
             <h1 className="dashboard-welcome-title" style={{ fontSize: "32px", fontWeight: "700", color: "#1f2937", marginBottom: "8px" }}>
               Welcome back, {user?.name || "George"} 👋
@@ -370,9 +398,14 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
               Manage your healthcare appointments, consultations and health records all in one place.
             </p>
           </div>
+          )}
 
           {/* PATIENT PORTAL Label - Mobile Only */}
-          <div className="patient-portal-label" style={{ display: "none", fontSize: "12px", fontWeight: "600", color: "#6b7280", marginBottom: "12px", letterSpacing: "0.1em" }}>
+          {isMobile && (
+          <div className="patient-portal-label" style={{ fontSize: "12px", fontWeight: "600", color: "#6b7280", marginBottom: "12px", letterSpacing: "0.1em" }}>
+            PATIENT PORTAL
+          </div>
+          )}
             PATIENT PORTAL
           </div>
 
@@ -630,11 +663,12 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
         </div>
 
         {/* Bottom padding for mobile content */}
-        <div className="mobile-content-padding" style={{ display: "none", height: "80px" }}></div>
+        {isMobile && <div style={{ height: "80px" }}></div>}
       </div>
 
-      {/* Mobile Bottom Navigation */}
-      <div className="mobile-bottom-nav" style={{
+      {/* Mobile Bottom Navigation - Only render on mobile */}
+      {isMobile && (
+        <div className="mobile-bottom-nav" style={{
         display: "none",
         position: "fixed",
         bottom: 0,
@@ -693,6 +727,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
           ))}
         </div>
       </div>
+      )}
     </div>
   );
 }
