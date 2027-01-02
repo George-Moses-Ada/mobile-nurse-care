@@ -25,6 +25,8 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
   const [loading, setLoading] = useState(true);
   const [selectedAppointment, setSelectedAppointment] = useState<Appointment | null>(null);
   const [activeTab, setActiveTab] = useState<"upcoming" | "past" | "all">("upcoming");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeBottomNav, setActiveBottomNav] = useState("dashboard");
 
   useEffect(() => {
     async function fetchAppointments() {
@@ -78,26 +80,29 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
     { icon: "settings", label: "Settings", active: false },
   ];
 
+  const bottomNavItems = [
+    { id: "dashboard", icon: "home", label: "Dashboard" },
+    { id: "appointments", icon: "event", label: "Appointments" },
+    { id: "consultations", icon: "videocam", label: "Consultations" },
+    { id: "records", icon: "folder", label: "Records" },
+    { id: "payments", icon: "credit_card", label: "Payments" },
+  ];
+
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "#f5f5f5" }}>
-
-
-      {/* Sidebar */}
-      <div
-        className="sidebar"
-        style={{
-          width: "280px",
-          background: "#fff",
-          borderRight: "1px solid #e5e7eb",
-          display: "flex",
-          flexDirection: "column",
-          position: "fixed",
-          height: "100vh",
-          left: 0,
-          top: 0,
-          zIndex: 100
-        }}
-      >
+    <div className="dashboard-container" style={{ display: "flex", minHeight: "100vh", background: "#f5f5f5" }}>
+      {/* Desktop Sidebar */}
+      <div className="desktop-sidebar" style={{
+        width: "280px",
+        background: "#fff",
+        borderRight: "1px solid #e5e7eb",
+        display: "flex",
+        flexDirection: "column",
+        position: "fixed",
+        height: "100vh",
+        left: 0,
+        top: 0,
+        zIndex: 100
+      }}>
         {/* Logo */}
         <div className="sidebar-logo" style={{ padding: "24px", borderBottom: "1px solid #e5e7eb" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
@@ -180,11 +185,183 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
         </div>
       </div>
 
+      {/* Mobile Header */}
+      <div className="mobile-header" style={{
+        display: "none",
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        height: "64px",
+        background: "#fff",
+        borderBottom: "1px solid #e5e7eb",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: "0 16px",
+        zIndex: 1000
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <button
+            onClick={() => setMobileMenuOpen(true)}
+            style={{ background: "none", border: "none", cursor: "pointer", padding: "8px" }}
+          >
+            <span className="material-icons" style={{ fontSize: "24px", color: "#1f2937" }}>menu</span>
+          </button>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            <div style={{
+              width: "36px",
+              height: "36px",
+              background: "#10b981",
+              borderRadius: "8px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center"
+            }}>
+              <span className="material-icons" style={{ color: "#fff", fontSize: "20px" }}>add</span>
+            </div>
+            <span style={{ fontSize: "16px", fontWeight: "700", color: "#1f2937" }}>Mobile NurseCare</span>
+          </div>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+          <button style={{ background: "none", border: "none", cursor: "pointer", padding: "8px", position: "relative" }}>
+            <span className="material-icons" style={{ fontSize: "24px", color: "#6b7280" }}>notifications</span>
+            <span style={{
+              position: "absolute",
+              top: "6px",
+              right: "6px",
+              width: "8px",
+              height: "8px",
+              background: "#ef4444",
+              borderRadius: "50%"
+            }}></span>
+          </button>
+          <div style={{
+            width: "36px",
+            height: "36px",
+            borderRadius: "50%",
+            background: "#8b5cf6",
+            color: "#fff",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: "14px",
+            fontWeight: "600"
+          }}>
+            {user?.name?.charAt(0) || "G"}
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu Overlay */}
+      {mobileMenuOpen && (
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className="mobile-menu-overlay"
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0,0,0,0.5)",
+            zIndex: 1500
+          }}
+        />
+      )}
+
+      {/* Mobile Menu Drawer */}
+      <div className={`mobile-menu-drawer ${mobileMenuOpen ? "open" : ""}`} style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        width: "280px",
+        height: "100vh",
+        background: "#fff",
+        zIndex: 1600,
+        transform: mobileMenuOpen ? "translateX(0)" : "translateX(-100%)",
+        transition: "transform 0.3s ease",
+        display: "none"
+      }}>
+        <div style={{ padding: "24px", borderBottom: "1px solid #e5e7eb", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <div style={{
+              width: "40px",
+              height: "40px",
+              background: "#10b981",
+              borderRadius: "10px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center"
+            }}>
+              <span className="material-icons" style={{ color: "#fff", fontSize: "24px" }}>add</span>
+            </div>
+            <span style={{ fontSize: "18px", fontWeight: "700", color: "#1f2937" }}>Mobile NurseCare</span>
+          </div>
+          <button onClick={() => setMobileMenuOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", padding: "8px" }}>
+            <span className="material-icons" style={{ fontSize: "24px", color: "#6b7280" }}>close</span>
+          </button>
+        </div>
+        <div style={{ padding: "24px" }}>
+          {sidebarItems.map((item, index) => (
+            <button
+              key={index}
+              onClick={() => {
+                if (item.label === "Dashboard") {
+                  setMobileMenuOpen(false);
+                } else {
+                  alert(`${item.label} coming soon`);
+                }
+              }}
+              style={{
+                width: "100%",
+                padding: "16px",
+                borderRadius: "12px",
+                border: "none",
+                background: item.active ? "#e6f4f1" : "transparent",
+                color: item.active ? "#10b981" : "#1f2937",
+                fontSize: "16px",
+                fontWeight: "600",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+                marginBottom: "8px",
+                transition: "all 0.2s ease"
+              }}
+            >
+              <span className="material-icons" style={{ fontSize: "24px" }}>{item.icon}</span>
+              {item.label}
+            </button>
+          ))}
+          <button
+            onClick={() => {
+              alert("Sign out coming soon");
+              setMobileMenuOpen(false);
+            }}
+            style={{
+              width: "100%",
+              padding: "16px",
+              borderRadius: "12px",
+              border: "none",
+              background: "transparent",
+              color: "#ef4444",
+              fontSize: "16px",
+              fontWeight: "600",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              gap: "12px",
+              marginTop: "16px"
+            }}
+          >
+            <span className="material-icons" style={{ fontSize: "24px" }}>logout</span>
+            Sign out
+          </button>
+        </div>
+      </div>
+
       {/* Main Content */}
       <div className="main-content" style={{ flex: 1, marginLeft: "280px" }}>
         {/* Dashboard Content */}
         <div className="dashboard-content" style={{ padding: "32px" }}>
-          {/* Welcome Section */}
+          {/* Welcome Section - Desktop Only */}
           <div className="welcome-section" style={{ marginBottom: "32px" }}>
             <h1 className="dashboard-welcome-title" style={{ fontSize: "32px", fontWeight: "700", color: "#1f2937", marginBottom: "8px" }}>
               Welcome back, {user?.name || "George"} 👋
@@ -192,6 +369,11 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
             <p className="dashboard-welcome-subtitle" style={{ fontSize: "16px", color: "#6b7280" }}>
               Manage your healthcare appointments, consultations and health records all in one place.
             </p>
+          </div>
+
+          {/* PATIENT PORTAL Label - Mobile Only */}
+          <div className="patient-portal-label" style={{ display: "none", fontSize: "12px", fontWeight: "600", color: "#6b7280", marginBottom: "12px", letterSpacing: "0.1em" }}>
+            PATIENT PORTAL
           </div>
 
           {/* Summary Cards */}
@@ -405,7 +587,7 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
                     <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: "#f3f4f6", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <span className="material-icons" style={{ fontSize: "20px", color: "#6b7280" }}>{action.icon}</span>
                     </div>
-                    <div style={{ textAlign: "left" }}>
+                    <div style={{ textAlign: "left", flex: 1 }}>
                       <div style={{ fontSize: "14px", fontWeight: "600", marginBottom: "2px" }}>{action.label}</div>
                       <div style={{ fontSize: "12px", color: "#6b7280" }}>{action.description}</div>
                     </div>
@@ -414,6 +596,101 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
               </div>
             </div>
           </div>
+
+          {/* Download App Banner - Mobile Only */}
+          <div className="download-banner" style={{
+            display: "none",
+            background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+            padding: "20px",
+            borderRadius: "16px",
+            marginTop: "16px",
+            color: "#fff"
+          }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "12px" }}>
+              <span className="material-icons" style={{ fontSize: "32px" }}>phone_in_talk</span>
+              <div>
+                <div style={{ fontSize: "16px", fontWeight: "700", marginBottom: "4px" }}>Get care on the go</div>
+                <div style={{ fontSize: "12px", opacity: 0.9 }}>Download our mobile app</div>
+              </div>
+            </div>
+            <button style={{
+              width: "100%",
+              padding: "12px",
+              background: "#fff",
+              color: "#10b981",
+              border: "none",
+              borderRadius: "8px",
+              fontSize: "14px",
+              fontWeight: "600",
+              cursor: "pointer"
+            }}>
+              Download App
+            </button>
+          </div>
+        </div>
+
+        {/* Bottom padding for mobile content */}
+        <div className="mobile-content-padding" style={{ display: "none", height: "80px" }}></div>
+      </div>
+
+      {/* Mobile Bottom Navigation */}
+      <div className="mobile-bottom-nav" style={{
+        display: "none",
+        position: "fixed",
+        bottom: 0,
+        left: 0,
+        right: 0,
+        height: "64px",
+        background: "#fff",
+        borderTop: "1px solid #e5e7eb",
+        zIndex: 2000,
+        paddingBottom: "env(safe-area-inset-bottom, 0px)"
+      }}>
+        <div style={{ display: "flex", justifyContent: "space-around", alignItems: "center", height: "100%" }}>
+          {bottomNavItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => setActiveBottomNav(item.id)}
+              style={{
+                flex: 1,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "4px",
+                background: "none",
+                border: "none",
+                cursor: "pointer",
+                padding: "8px",
+                minWidth: "44px",
+                minHeight: "44px"
+              }}
+            >
+              <div style={{
+                width: "36px",
+                height: "36px",
+                borderRadius: "18px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: activeBottomNav === item.id ? "#e6f4f1" : "transparent"
+              }}>
+                <span className="material-icons" style={{ 
+                  fontSize: "20px", 
+                  color: activeBottomNav === item.id ? "#10b981" : "#6b7280" 
+                }}>
+                  {item.icon}
+                </span>
+              </div>
+              <span style={{ 
+                fontSize: "11px", 
+                fontWeight: "500",
+                color: activeBottomNav === item.id ? "#10b981" : "#6b7280" 
+              }}>
+                {item.label}
+              </span>
+            </button>
+          ))}
         </div>
       </div>
     </div>
