@@ -669,7 +669,6 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
       {/* Mobile Bottom Navigation - Only render on mobile */}
       {isMobile && (
         <div className="mobile-bottom-nav" style={{
-        display: "none",
         position: "fixed",
         bottom: 0,
         left: 0,
