@@ -6,11 +6,11 @@
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
 .nurse-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}@media(max-width:900px){.nurse-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}@media(max-width:620px){.nurse-grid{grid-template-columns:1fr}}.nurse-card{width:100%;max-width:none}
 
-/* Desktop Sidebar Container */
-.desktop-sidebar-container{display:flex}@media(max-width:1023px){.desktop-sidebar-container{display:none}}
+/* Desktop Sidebar Wrapper - Hidden on all screens below 1024px */
+.desktop-sidebar-wrapper{display:flex}@media(max-width:1023px){.desktop-sidebar-wrapper{display:none!important}}
 
 /* Desktop Sidebar */
-.desktop-sidebar{transform:translateX(0);width:280px}
+.desktop-sidebar{display:flex;transform:translateX(0);width:280px}@media(max-width:1023px){.desktop-sidebar{display:none!important}}
 .sidebar-logo{padding:24px;border-bottom:1px solid #e5e7eb}
 .sidebar-nav{flex:1;padding:24px}
 .sidebar-bottom{padding:24px;border-top:1px solid #e5e7eb}
@@ -23,10 +23,10 @@
 .mobile-menu-drawer{display:none}@media(max-width:1023px){.mobile-menu-drawer{display:block}}
 
 /* Main Content */
-.main-content{flex:1;margin-left:280px}@media(max-width:1023px){.main-content{margin-left:0}}
+.main-content{flex:1;margin-left:280px}@media(max-width:1023px){.main-content{margin-left:0}
 
 /* Dashboard Content */
-.dashboard-content{padding:32px}@media(max-width:1023px){.dashboard-content{padding:16px;padding-top:80px}}
+.dashboard-content{padding:32px}@media(max-width:1023px){.dashboard-content{padding:16px;padding-top:80px}
 
 /* Welcome Section - Desktop Only */
 .welcome-section{margin-bottom:32px}@media(max-width:1023px){.welcome-section{display:none}}

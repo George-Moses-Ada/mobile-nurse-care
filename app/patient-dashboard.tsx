@@ -90,14 +90,12 @@ export default function PatientDashboard({ onBack }: { onBack: () => void }) {
 
   return (
     <div className="dashboard-container" style={{ display: "flex", minHeight: "100vh", background: "#f5f5f5" }}>
-      {/* Desktop Sidebar Container */}
-      <div className="desktop-sidebar-container" style={{ display: "flex" }}>
+      {/* Desktop Sidebar */}
+      <div className="desktop-sidebar-wrapper">
         <div className="desktop-sidebar" style={{
           width: "280px",
           background: "#fff",
           borderRight: "1px solid #e5e7eb",
-          display: "flex",
-          flexDirection: "column",
           position: "fixed",
           height: "100vh",
           left: 0,
